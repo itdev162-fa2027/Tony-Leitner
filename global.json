@@ -1,7 +1,8 @@
 {
     "sdk": {
-        "version": "9.0.318",
-        "rollforward": "latestFeature"
+        "version": "10.0.400",
+        "rollforward": "latestFeature",
+        "rollForward": "latestFeature"
   }
 
     }

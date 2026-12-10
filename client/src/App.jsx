@@ -1,11 +1,12 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import ProductList from "./components/ProductList";
 import ProductDetail from "./components/ProductDetail";
 import CartButton from "./components/Cart/CartButton";
 import Cart from "./components/Cart/Cart";
 import Checkout from "./components/Checkout/Checkout";
 import OrderSuccess from "./components/Checkout/OrderSuccess";
+import CheckoutCancelled from "./components/Checkout/CheckoutCancelled";
 import "./App.css";
 
 function App() {
@@ -59,7 +60,8 @@ function App() {
     );
   };
 
-  const clearCart = () => setCartItems([]);
+  // Keep the same function between renders so OrderSuccess can depend on it.
+  const clearCart = useCallback(() => setCartItems([]), []);
 
   const getCartTotal = () =>
     cartItems.reduce((total, item) => {
@@ -96,11 +98,17 @@ function App() {
                 <Checkout
                   cartItems={cartItems}
                   cartTotal={getCartTotal()}
-                  clearCart={clearCart}
                 />
               }
             />
-            <Route path="/order/success" element={<OrderSuccess />} />
+            <Route
+              path="/order/success"
+              element={<OrderSuccess clearCart={clearCart} />}
+            />
+            <Route
+              path="/checkout/cancelled"
+              element={<CheckoutCancelled />}
+            />
           </Routes>
         </main>
         <footer className="app-footer">
